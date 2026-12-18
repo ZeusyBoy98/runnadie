@@ -20,7 +20,7 @@ func _ready() -> void:
 		func():
 			get_tree().paused = true
 			stateText.add_theme_color_override("font_color", Color.GREEN)
-			stateText.text = "You win"
+			stateText.text = "You win\nTime: %.2f" % player.elapsed
 			state.show()
 	)
 	
@@ -32,7 +32,7 @@ func _ready() -> void:
 	timer.start()
 
 func _process(_delta: float) -> void:
-	time.text = "%d" % timer.time_left
+	time.text = "Time Left: %d    Elapsed: %.2f" % [timer.time_left, timer.wait_time - timer.time_left]
 
 func _on_timer_timeout() -> void:
 	player.fail()
