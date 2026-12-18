@@ -3,8 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://ddf7trf4pntk2" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://x6i1psedhmk5" path="res://scripts/level.gd" id="1_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://bpckaidk4svve" path="res://scenes/platform.tscn" id="1_w8frs"]
-[ext_resource type="PackedScene" uid="uid://c6lld2gyth3jh" path="res://scenes/killzone.tscn" id="2_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://duyohy1welc7" path="res://scenes/goal.tscn" id="4_mx8sn"]
+[ext_resource type="Script" uid="uid://cfk7xo4ilioh8" path="res://scripts/state.gd" id="6_2r41h"]
+[ext_resource type="Script" uid="uid://uvbj60243obx" path="res://scripts/paused.gd" id="7_klq6b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w8frs"]
 
@@ -15,14 +16,18 @@ sky_material = SubResource("ProceduralSkyMaterial_w8frs")
 background_mode = 2
 sky = SubResource("Sky_w7c3h")
 ambient_light_source = 3
-ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_color = Color(0.7070484, 0.9627908, 0.9999998, 1)
 ambient_light_energy = 16.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ppgk2"]
+font_size = 128
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_klq6b"]
+font_size = 64
 
 [node name="level" type="Node3D" unique_id=1388690165]
 script = ExtResource("1_ppgk2")
-
-[node name="killzone" parent="." unique_id=460881623 instance=ExtResource("2_ppgk2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
 
 [node name="Platforms" type="Node" parent="." unique_id=2128068452]
 
@@ -37,6 +42,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -18)
 [node name="StaticBody3D4" parent="Platforms" unique_id=875209776 instance=ExtResource("1_w8frs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
 
+[node name="StaticBody3D5" parent="Platforms" unique_id=158397349 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -40)
+
+[node name="StaticBody3D6" parent="Platforms" unique_id=952517099 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.896, 0, -50)
+
+[node name="StaticBody3D7" parent="Platforms" unique_id=866948049 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -55)
+
+[node name="StaticBody3D8" parent="Platforms" unique_id=807512685 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -62)
+
+[node name="StaticBody3D9" parent="Platforms" unique_id=414048342 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -70)
+
+[node name="StaticBody3D10" parent="Platforms" unique_id=1896090166 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -80)
+
+[node name="StaticBody3D11" parent="Platforms" unique_id=219488089 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -85)
+
+[node name="StaticBody3D12" parent="Platforms" unique_id=193815138 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -90)
+
+[node name="StaticBody3D13" parent="Platforms" unique_id=1772572587 instance=ExtResource("1_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -95)
+
 [node name="Player" parent="." unique_id=77590729 instance=ExtResource("1_2q6dc")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1021872373]
@@ -48,25 +80,14 @@ light_color = Color(1, 0.7219859, 0.54346937, 1)
 light_energy = 10.0
 
 [node name="Goal" parent="." unique_id=997310554 instance=ExtResource("4_mx8sn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 
 [node name="Timer" type="Timer" parent="." unique_id=1773238819]
-wait_time = 10.0
+wait_time = 12.0
 one_shot = true
-autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1953539849]
-
-[node name="Lose" type="Label" parent="CanvasLayer" unique_id=1636107789]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "You lose"
-horizontal_alignment = 1
-vertical_alignment = 1
+process_mode = 3
 
 [node name="Time" type="Label" parent="CanvasLayer" unique_id=1880927643]
 anchors_preset = 10
@@ -74,5 +95,83 @@ anchor_right = 1.0
 offset_bottom = 57.0
 grow_horizontal = 2
 horizontal_alignment = 1
+
+[node name="Countdown" type="Label" parent="CanvasLayer" unique_id=1296310584]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "3"
+label_settings = SubResource("LabelSettings_ppgk2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="State" type="Panel" parent="CanvasLayer" unique_id=182376952]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_2r41h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/State" unique_id=328802352]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="State" type="Label" parent="CanvasLayer/State/VBoxContainer" unique_id=1636107789]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "You"
+label_settings = SubResource("LabelSettings_klq6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="CanvasLayer/State/VBoxContainer" unique_id=1555964106]
+layout_mode = 2
+text = "Press \"R\" to restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Paused" type="Panel" parent="CanvasLayer" unique_id=1450310378]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_klq6b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Paused" unique_id=403012919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="State" type="Label" parent="CanvasLayer/Paused/VBoxContainer" unique_id=476858551]
+layout_mode = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_klq6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="CanvasLayer/Paused/VBoxContainer" unique_id=1565652751]
+layout_mode = 2
+text = "Escape to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WallStart" type="Marker3D" parent="." unique_id=1007907417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+
+[node name="WallEnd" type="Marker3D" parent="." unique_id=362132922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

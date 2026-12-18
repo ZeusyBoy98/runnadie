@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://c6lld2gyth3jh"]
 
-[ext_resource type="Script" uid="uid://b0m0lhemkh4cy" path="res://scripts/killzone.gd" id="1_xlapc"]
+[sub_resource type="GDScript" id="GDScript_csqde"]
+script/source = "extends Area3D
+
+@onready var player = get_node_or_null(\"../Player\") as Player
+
+func _physics_process(_delta: float) -> void:
+	if player != null:
+		global_position.x = player.global_position.x
+		global_position.z = player.global_position.z
+
+func _on_body_entered(body: Node3D) -> void:
+	if body is Player:
+)
+"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kl8fp"]
 size = Vector3(1, 0.2, 1)
@@ -8,7 +21,7 @@ size = Vector3(1, 0.2, 1)
 [node name="killzone" type="Area3D" unique_id=460881623]
 collision_layer = 4
 collision_mask = 2
-script = ExtResource("1_xlapc")
+script = SubResource("GDScript_csqde")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=584236982]
 shape = SubResource("BoxShape3D_kl8fp")
