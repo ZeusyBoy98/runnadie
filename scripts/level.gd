@@ -7,6 +7,8 @@ extends Node3D
 @onready var time = $CanvasLayer/Time
 @onready var player = $Player
 
+@export var curve: Curve
+
 func _ready() -> void:
 	player.failed.connect(
 		func():

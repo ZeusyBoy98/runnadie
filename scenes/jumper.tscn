@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bglm0n33bwoin"]
+
+[ext_resource type="Script" uid="uid://d1q6qh6keym24" path="res://scripts/jumper.gd" id="1_qi757"]
+[ext_resource type="Texture2D" uid="uid://d37lc21j4mhi3" path="res://assets/texture_08.png" id="1_tdonl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qi757"]
+albedo_color = Color(0.9028552, 0.90285546, 7.70092e-07, 1)
+albedo_texture = ExtResource("1_tdonl")
+
+[sub_resource type="BoxMesh" id="BoxMesh_20ojx"]
+material = SubResource("StandardMaterial3D_qi757")
+size = Vector3(1, 0.05, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1spwc"]
+size = Vector3(1, 0.05, 1)
+
+[node name="jumper" type="Area3D" unique_id=1518891928]
+collision_mask = 2
+script = ExtResource("1_qi757")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1954388543]
+mesh = SubResource("BoxMesh_20ojx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1565922358]
+shape = SubResource("BoxShape3D_1spwc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
