@@ -14,6 +14,11 @@ signal failed()
 @export var slamVelocity = 30
 @export var sensitivity = 0.002
 
+var strength = 2
+var shakeFade = 10
+var rng = RandomNumberGenerator.new()
+var shake = 0.0
+
 var elapsed = 0.0
 var coyote = 0.0
 var buffer = 0.0
@@ -47,6 +52,7 @@ func _physics_process(delta: float) -> void:
 				boost = 0.2
 				cooldown = false
 			elif boost > 0.0:
+				doShake()
 				boost -= delta
 			coyote = 0.0
 		
@@ -86,6 +92,22 @@ func _physics_process(delta: float) -> void:
 			fail()
 		
 		move_and_slide()
+		
+		if shake > 0:
+			shake = lerpf(shake, 0, shakeFade * delta)
+			camera.h_offset = randomOffset().x
+			camera.v_offset = randomOffset().y
+		
+		var horizontal = Vector2(velocity.x, velocity.z).length()
+		var ratio = clampf(horizontal / 10, 0.0, 1.0)
+		var targetFov = lerpf(80, 90, ratio)
+		camera.fov = lerpf(camera.fov, targetFov, 1.0 - exp(-10 * delta))
+
+func doShake():
+	shake = strength
+
+func randomOffset() -> Vector2:
+	return Vector2(rng.randf_range(-shake, shake), rng.randf_range(-shake, shake))
 
 func impale():
 	elapsed = timer.wait_time - timer.time_left
