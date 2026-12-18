@@ -5,15 +5,9 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5xgho"]
 
 [node name="Player" type="CharacterBody3D" unique_id=77590729]
-script = ExtResource("1_3vyb7")
-
-[node name="Area3D" type="Area3D" parent="." unique_id=977530698]
 collision_layer = 2
-collision_mask = 2
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=289527295]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_5xgho")
+collision_mask = 13
+script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1837880490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -24,5 +18,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5039703, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=521693127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046646595, 0)
-
-[connection signal="area_entered" from="Area3D" to="." method="_on_area_entered"]
+fov = 90.0

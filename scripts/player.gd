@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+class_name Player
+signal died(reason: String)
+
 @onready var camera = $Head/Camera3D
 
 @export var speed = 5
@@ -50,5 +53,5 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-func _on_area_entered(_area: Area3D) -> void:
-	print("You win!")
+func die(reason: String):
+	died.emit(reason)

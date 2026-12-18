@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://duyohy1welc7"]
 
+[ext_resource type="Script" uid="uid://rkb1ugv5t8rp" path="res://scripts/goal.gd" id="1_jbojv"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_xl315"]
 size = Vector3(10, 10, 1)
 
@@ -7,8 +9,9 @@ size = Vector3(10, 10, 1)
 size = Vector3(10, 10, 1)
 
 [node name="Area3D" type="Area3D" unique_id=997310554]
-collision_layer = 2
+collision_layer = 8
 collision_mask = 2
+script = ExtResource("1_jbojv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1093526608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3746338, 0.9338379, 0)
@@ -17,3 +20,5 @@ mesh = SubResource("BoxMesh_xl315")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2054551511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3746338, 0.9338379, 0)
 shape = SubResource("BoxShape3D_xl315")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
