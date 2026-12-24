@@ -1,11 +1,9 @@
 extends CharacterBody3D
 
 class_name Player
-signal impaled()
 signal failed()
 
 @onready var camera = $Head/Camera3D
-@onready var timer = $"../Timer"
 
 @export var speed = 5
 @export var decelleration = 30
@@ -108,10 +106,6 @@ func doShake():
 
 func randomOffset() -> Vector2:
 	return Vector2(rng.randf_range(-shake, shake), rng.randf_range(-shake, shake))
-
-func impale():
-	elapsed = timer.wait_time - timer.time_left
-	impaled.emit()
 
 func fail():
 	failed.emit()

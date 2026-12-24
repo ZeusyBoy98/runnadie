@@ -18,6 +18,9 @@ sky = SubResource("Sky_w7c3h")
 ambient_light_source = 3
 ambient_light_color = Color(0.7070484, 0.9627908, 0.9999998, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_u1554"]
+font_size = 32
+
 [sub_resource type="LabelSettings" id="LabelSettings_ppgk2"]
 font_size = 128
 font_color = Color(1, 0, 0, 1)
@@ -31,8 +34,18 @@ func _process(_delta: float) -> void:
 		get_tree().reload_current_scene()
 "
 
+[sub_resource type="LabelSettings" id="LabelSettings_xghl8"]
+font_size = 64
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xh4br"]
+font_size = 32
+
 [sub_resource type="LabelSettings" id="LabelSettings_klq6b"]
 font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_3y1h7"]
+font_size = 32
 
 [node name="level" type="Node3D" unique_id=1388690165]
 script = ExtResource("1_j1rqv")
@@ -57,18 +70,23 @@ transform = Transform3D(-4.371139e-08, -0.70710677, 0.70710677, 0, 0.70710677, 0
 light_color = Color(1, 0.8936069, 0.8292408, 1)
 light_energy = 10.0
 
-[node name="Timer" type="Timer" parent="." unique_id=1773238819]
-wait_time = 12.0
-one_shot = true
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1953539849]
 process_mode = 3
 
-[node name="Time" type="Label" parent="CanvasLayer" unique_id=1880927643]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=585968899]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 57.0
+offset_bottom = 94.0
 grow_horizontal = 2
+
+[node name="Time" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1880927643]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_u1554")
+horizontal_alignment = 1
+
+[node name="Split" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1476576396]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_u1554")
 horizontal_alignment = 1
 
 [node name="Countdown" type="Label" parent="CanvasLayer" unique_id=1296310584]
@@ -82,7 +100,7 @@ label_settings = SubResource("LabelSettings_ppgk2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="State" type="Panel" parent="CanvasLayer" unique_id=182376952]
+[node name="Died" type="Panel" parent="CanvasLayer" unique_id=182376952]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,7 +109,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_klq6b")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/State" unique_id=328802352]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Died" unique_id=328802352]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -99,22 +117,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="State" type="Label" parent="CanvasLayer/State/VBoxContainer" unique_id=1636107789]
+[node name="Title" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=1636107789]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "You"
-label_settings = SubResource("LabelSettings_klq6b")
+text = "You died"
+label_settings = SubResource("LabelSettings_xghl8")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Instructions" type="Label" parent="CanvasLayer/State/VBoxContainer" unique_id=1555964106]
+[node name="Bests" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=1198705426]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_xh4br")
+horizontal_alignment = 1
+
+[node name="Instructions" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=1555964106]
 layout_mode = 2
 text = "Press \"R\" to restart"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Paused" type="Panel" parent="CanvasLayer" unique_id=1450310378]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -139,8 +161,9 @@ vertical_alignment = 1
 
 [node name="Instructions" type="Label" parent="CanvasLayer/Paused/VBoxContainer" unique_id=1565652751]
 layout_mode = 2
-text = "Escape to continue"
+text = "Escape to continue
+R to restart
+M to go to menu"
+label_settings = SubResource("LabelSettings_3y1h7")
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,10 +1,10 @@
 extends Node3D
 
-@onready var timer = $Timer
-@onready var state = $CanvasLayer/State
-@onready var stateText = $CanvasLayer/State/VBoxContainer/State
+@onready var died = $CanvasLayer/Died
+@onready var bests = $CanvasLayer/Died/VBoxContainer/Bests
 @onready var countdown = $CanvasLayer/Countdown
-@onready var time = $CanvasLayer/Time
+@onready var time = $CanvasLayer/VBoxContainer/Time
+@onready var split = $CanvasLayer/VBoxContainer/Split
 @onready var player = $Player
 
 @export var platform: PackedScene
@@ -21,6 +21,8 @@ extends Node3D
 @export var minMove = 3.0
 @export var maxMove = 8.0
 
+var rng = RandomNumberGenerator.new()
+
 var first = true
 var last = Vector3.ZERO
 var lastType = "Normal"
@@ -29,15 +31,17 @@ var currentPlatforms = []
 var started = false
 var elapsed = 0.0
 
+var nextMilestone = 0
+
 func _ready() -> void:
+	rng.seed = Global.levelSeed
 	build()
 	
 	player.failed.connect(
 		func():
 			get_tree().paused = true
-			stateText.add_theme_color_override("font_color", Color.RED)
-			stateText.text = "You lose"
-			state.show()
+			bests.text = Global.displayBests()
+			died.show()
 	)
 	
 	for i in [3, 2, 1]:
@@ -50,6 +54,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if started:
 		elapsed += delta
+		checkBests()
 	time.text = "%.2f" % elapsed
 	
 	if player.global_position.z > last.z -50:
@@ -69,8 +74,8 @@ func build():
 		
 		var end = new.position
 		if type == "Moving":
-			var side = [-1, 1].pick_random()
-			new.offset = Vector3(randf_range(minMove, maxMove) * side, 0, 0)
+			var side = 1 if rng.randf() < 0.5 else -1
+			new.offset = Vector3(rng.randf_range(minMove, maxMove) * side, 0, 0)
 			end += new.offset
 		
 		add_child(new)
@@ -82,7 +87,7 @@ func getType() -> String:
 	if first:
 		return "Normal"
 	
-	var roll = randf()
+	var roll = rng.randf()
 	if roll < jumperChance:
 		return "Normal" if lastType == "Jumper" else "Jumper"
 	elif roll < jumperChance + movingChance:
@@ -104,7 +109,7 @@ func getPosition() -> Vector3:
 		maxZ *= jumperMultiplier
 	
 	while true:
-		var pos = last + Vector3(randf_range(-3.0, 3.0), randf_range(minY, maxY), randf_range(5.0, maxZ))
+		var pos = last + Vector3(rng.randf_range(-3.0, 3.0), rng.randf_range(minY, maxY), rng.randf_range(5.0, maxZ))
 		if reachable(last, pos, height, distance):
 			return pos
 	
@@ -133,3 +138,24 @@ func clean():
 		if player.global_position.z - oldPlatform.global_position.z > 20:
 			oldPlatform.queue_free()
 			currentPlatforms.remove_at(i)
+
+func showSplit(distance: float, best: float):
+	var display = "%d m: %.2f" % [distance, elapsed]
+	var colour = Color.WHITE
+	if best != INF:
+		var difference = elapsed - best
+		display += " (%+.2f)" % difference
+		colour = Color.GREEN if difference < 0 else Color.RED
+	
+	split.text = display
+	split.add_theme_color_override("font_color", colour)
+	split.show()
+	await get_tree().create_timer(2).timeout
+	split.hide()
+	
+
+func checkBests():
+	while nextMilestone < Global.milestones.size() and player.global_position.z >= Global.milestones[nextMilestone]:
+		var distance = Global.milestones[nextMilestone]
+		showSplit(distance, Global.saveTime(distance, elapsed))
+		nextMilestone += 1
