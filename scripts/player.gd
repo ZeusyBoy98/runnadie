@@ -4,7 +4,9 @@ class_name Player
 signal failed()
 
 @onready var camera = $Head/Camera3D
+@onready var speedLines = $"../CanvasLayer/SpeedLines"
 
+@export var material: ShaderMaterial
 @export var speed = 5
 @export var decelleration = 30
 @export var sprintSpeed = 10
@@ -12,7 +14,7 @@ signal failed()
 @export var slamVelocity = 30
 @export var sensitivity = 0.002
 
-var strength = 2
+var strength = 1
 var shakeFade = 10
 var rng = RandomNumberGenerator.new()
 var shake = 0.0
@@ -21,6 +23,8 @@ var elapsed = 0.0
 var coyote = 0.0
 var buffer = 0.0
 var boost = 0.0
+
+var lines = 0.0
 
 var cooldown = false
 var sprinting = false
@@ -56,12 +60,12 @@ func _physics_process(delta: float) -> void:
 			coyote = 0.0
 		
 		if Input.is_action_just_pressed("jump"):
-			jumping = true
 			buffer = 0.2
 		elif buffer > 0.0:
 			buffer -= delta
 		
 		if buffer > 0.0 and coyote < 0.1:
+			jumping = true
 			velocity.y = jumpVelocity * (1.5 if boost > 0.0 else 1.0)
 			buffer = 0.0
 			coyote = 0.1
@@ -101,6 +105,11 @@ func _physics_process(delta: float) -> void:
 		var ratio = clampf(horizontal / 10, 0.0, 1.0)
 		var targetFov = lerpf(80, 90, ratio)
 		camera.fov = lerpf(camera.fov, targetFov, 1.0 - exp(-10 * delta))
+
+func _process(delta: float) -> void:
+	var target = clampf(inverse_lerp(8.0, 25.0, velocity.length()), 0.0, 0.85)
+	lines = lerpf(lines, target, 1.0 - exp(-10.0 * delta))
+	speedLines.material.set_shader_parameter("intensity", lines)
 
 func doShake():
 	shake = strength

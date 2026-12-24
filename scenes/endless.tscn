@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dal52v0qdcowo" path="res://scenes/moving_platform.tscn" id="3_xghl8"]
 [ext_resource type="PackedScene" uid="uid://bglm0n33bwoin" path="res://scenes/jumper.tscn" id="4_u1554"]
 [ext_resource type="Script" uid="uid://uvbj60243obx" path="res://scripts/paused.gd" id="4_xh4br"]
+[ext_resource type="Material" uid="uid://dshhkt3ossvdj" path="res://shaders/speed.tres" id="7_xh4br"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w8frs"]
 
@@ -52,6 +53,7 @@ jumper = ExtResource("4_u1554")
 
 [node name="Player" parent="." unique_id=77590729 instance=ExtResource("2_l7ute")]
 transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+material = ExtResource("7_xh4br")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1021872373]
 environment = SubResource("Environment_5xgho")
@@ -162,3 +164,12 @@ M to go to menu"
 label_settings = SubResource("LabelSettings_3y1h7")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SpeedLines" type="ColorRect" parent="CanvasLayer" unique_id=617312919]
+material = ExtResource("7_xh4br")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

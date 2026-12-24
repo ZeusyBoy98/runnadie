@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dshhkt3ossvdj"]
+
+[ext_resource type="Shader" uid="uid://doyepekibksvg" path="res://shaders/speed.gdshader" id="1_ce033"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xh4br"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u1554"]
+noise = SubResource("FastNoiseLite_xh4br")
+
+[resource]
+shader = ExtResource("1_ce033")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/noise = SubResource("NoiseTexture2D_u1554")
+shader_parameter/sample_radius = 0.5
+shader_parameter/line_color = Color(1, 1, 1, 1)
+shader_parameter/center_radius = 0.5
+shader_parameter/hole_smoothness = 0.4
+shader_parameter/hole_radius = 0.34
+shader_parameter/transparency = 1.0

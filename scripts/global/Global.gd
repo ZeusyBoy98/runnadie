@@ -2,7 +2,7 @@ extends Node
 
 var save = "user://save.cfg"
 var level = 1
-var milestones = [100, 250, 500, 1000]
+var milestones = [50, 100, 250, 500, 1000]
 
 var levelSeed = 1
 var config = ConfigFile.new()

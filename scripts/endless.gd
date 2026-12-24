@@ -11,7 +11,7 @@ extends Node3D
 @export var movingPlatform: PackedScene
 @export var jumper: PackedScene
 
-@export_range(0.0, 1.0) var movingChance = 0.2
+@export_range(0.0, 1.0) var movingChance = 0.5
 @export_range(0.0, 1.0) var jumperChance = 0.2
 
 @export var maxJump = 2.5
@@ -20,6 +20,8 @@ extends Node3D
 
 @export var minMove = 3.0
 @export var maxMove = 8.0
+
+@export var hardDistance = 600.0
 
 var rng = RandomNumberGenerator.new()
 
@@ -56,7 +58,7 @@ func _process(delta: float) -> void:
 		elapsed += delta
 		var low = INF
 		for p in currentPlatforms:
-			if abs(p.global_position.z - p.global_position.z) < 30:
+			if abs(p.global_position.z - player.global_position.z) < 30:
 				low = min(low, p.global_position.y)
 		if player.global_position.y < low - 5:
 			player.fail()
@@ -67,11 +69,18 @@ func _process(delta: float) -> void:
 	if player.global_position.z > last.z -50:
 		build()
 		clean()
-	
+
+func difficulty() -> float:
+	return clampf(last.z / hardDistance, 0.0, 1.0)
+
 func build():
 	for i in range(100):
 		var type = getType()
 		var new = scene(type).instantiate()
+		
+		if type == "Normal":
+			var width = lerpf(3.0, 1.0, difficulty())
+			new.size = Vector3(width, 0.2, width)
 		
 		if first:
 			new.position = Vector3.ZERO
@@ -97,7 +106,7 @@ func getType() -> String:
 	var roll = rng.randf()
 	if roll < jumperChance:
 		return "Normal" if lastType == "Jumper" else "Jumper"
-	elif roll < jumperChance + movingChance:
+	elif roll < jumperChance + lerpf(0.05, movingChance, difficulty()):
 		return "Normal" if lastType == "Moving" else "Moving"
 	return "Normal"
 
@@ -106,7 +115,8 @@ func getPosition() -> Vector3:
 	var distance = maxDistance
 	var minY = -1.0
 	var maxY = 1.0
-	var maxZ = 10.0
+	var minZ = lerpf(4.5, 7.0, difficulty())
+	var maxZ = lerpf(6.0, 10.0, difficulty())
 	
 	if lastType == "Jumper":
 		height *= jumperMultiplier * jumperMultiplier
@@ -116,7 +126,7 @@ func getPosition() -> Vector3:
 		maxZ *= jumperMultiplier
 	
 	while true:
-		var pos = last + Vector3(rng.randf_range(-3.0, 3.0), rng.randf_range(minY, maxY), rng.randf_range(5.0, maxZ))
+		var pos = last + Vector3(rng.randf_range(-3.0, 3.0), rng.randf_range(minY, maxY), rng.randf_range(minZ, maxZ))
 		if reachable(last, pos, height, distance):
 			return pos
 	

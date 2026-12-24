@@ -1,7 +1,7 @@
 extends AnimatableBody3D
 
 @export var offset: Vector3
-@export var speed: float = 1.0
+@export var speed: float = 3.0
 
 var start: Vector3
 
