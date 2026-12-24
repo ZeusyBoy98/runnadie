@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://ddf7trf4pntk2" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://x6i1psedhmk5" path="res://scripts/level.gd" id="1_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://bpckaidk4svve" path="res://scenes/platform.tscn" id="2_b121j"]
 [ext_resource type="PackedScene" uid="uid://dal52v0qdcowo" path="res://scenes/moving_platform.tscn" id="3_b121j"]
 [ext_resource type="Texture2D" uid="uid://d37lc21j4mhi3" path="res://assets/texture_08.png" id="3_klq6b"]
 [ext_resource type="PackedScene" uid="uid://duyohy1welc7" path="res://scenes/goal.tscn" id="4_mx8sn"]
-[ext_resource type="Script" uid="uid://cfk7xo4ilioh8" path="res://scripts/state.gd" id="6_2r41h"]
 [ext_resource type="Script" uid="uid://uvbj60243obx" path="res://scripts/paused.gd" id="7_klq6b"]
 [ext_resource type="PackedScene" uid="uid://bglm0n33bwoin" path="res://scenes/jumper.tscn" id="8_b121j"]
 
@@ -28,6 +28,15 @@ ambient_light_color = Color(0.7070484, 0.9627908, 0.9999998, 1)
 font_size = 128
 font_color = Color(1, 0, 0, 1)
 
+[sub_resource type="GDScript" id="GDScript_klq6b"]
+script/source = "extends Panel
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed(\"restart\"):
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+"
+
 [sub_resource type="LabelSettings" id="LabelSettings_klq6b"]
 font_size = 64
 
@@ -36,10 +45,7 @@ script = ExtResource("1_ppgk2")
 
 [node name="Platforms" type="Node" parent="." unique_id=2128068452]
 
-[node name="Platform" type="CSGBox3D" parent="Platforms" unique_id=1470585176]
-use_collision = true
-size = Vector3(1, 0.2, 1)
-material = SubResource("StandardMaterial3D_2r41h")
+[node name="Platform" parent="Platforms" unique_id=953881869 instance=ExtResource("2_b121j")]
 
 [node name="Platform2" type="CSGBox3D" parent="Platforms" unique_id=604157002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
@@ -165,7 +171,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("6_2r41h")
+script = SubResource("GDScript_klq6b")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/State" unique_id=328802352]
 layout_mode = 1

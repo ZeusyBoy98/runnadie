@@ -112,8 +112,6 @@ func randomOffset() -> Vector2:
 func impale():
 	elapsed = timer.wait_time - timer.time_left
 	impaled.emit()
-	print("You win!")
 
 func fail():
 	failed.emit()
-	print("You lose")

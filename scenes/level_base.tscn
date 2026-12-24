@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://dc4h84ygqhsft"]
+
+[ext_resource type="Script" uid="uid://x6i1psedhmk5" path="res://scripts/level.gd" id="1_8n3nq"]
+[ext_resource type="PackedScene" uid="uid://ddf7trf4pntk2" path="res://scenes/player.tscn" id="5_qurbw"]
+[ext_resource type="PackedScene" uid="uid://duyohy1welc7" path="res://scenes/goal.tscn" id="6_vm68j"]
+[ext_resource type="Script" uid="uid://uvbj60243obx" path="res://scripts/paused.gd" id="7_rth7s"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w8frs"]
+
+[sub_resource type="Sky" id="Sky_w7c3h"]
+sky_material = SubResource("ProceduralSkyMaterial_w8frs")
+
+[sub_resource type="Environment" id="Environment_5xgho"]
+background_mode = 2
+sky = SubResource("Sky_w7c3h")
+ambient_light_source = 3
+ambient_light_color = Color(0.7070484, 0.9627908, 0.9999998, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ppgk2"]
+font_size = 128
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_klq6b"]
+script/source = "extends Panel
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed(\"restart\"):
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_klq6b"]
+font_size = 64
+
+[node name="level" type="Node3D" unique_id=1388690165]
+script = ExtResource("1_8n3nq")
+
+[node name="Platforms" type="Node" parent="." unique_id=2128068452]
+
+[node name="Moving Platforms" type="Node" parent="." unique_id=1124183569]
+
+[node name="Jumpers" type="Node" parent="." unique_id=1749474410]
+
+[node name="Player" parent="." unique_id=77590729 instance=ExtResource("5_qurbw")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1021872373]
+environment = SubResource("Environment_5xgho")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=748614767]
+transform = Transform3D(-4.371139e-08, -0.70710677, 0.70710677, 0, 0.70710677, 0.70710677, -1, 3.090862e-08, -3.090862e-08, 50, 50, 0)
+light_color = Color(1, 0.8936069, 0.8292408, 1)
+light_energy = 10.0
+
+[node name="Goal" parent="." unique_id=997310554 instance=ExtResource("6_vm68j")]
+
+[node name="Timer" type="Timer" parent="." unique_id=1773238819]
+wait_time = 12.0
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1953539849]
+process_mode = 3
+
+[node name="Time" type="Label" parent="CanvasLayer" unique_id=1880927643]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 57.0
+grow_horizontal = 2
+horizontal_alignment = 1
+
+[node name="Countdown" type="Label" parent="CanvasLayer" unique_id=1296310584]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "3"
+label_settings = SubResource("LabelSettings_ppgk2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="State" type="Panel" parent="CanvasLayer" unique_id=182376952]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_klq6b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/State" unique_id=328802352]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="State" type="Label" parent="CanvasLayer/State/VBoxContainer" unique_id=1636107789]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "You"
+label_settings = SubResource("LabelSettings_klq6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="CanvasLayer/State/VBoxContainer" unique_id=1555964106]
+layout_mode = 2
+text = "Press \"R\" to restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Paused" type="Panel" parent="CanvasLayer" unique_id=1450310378]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_rth7s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Paused" unique_id=403012919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="State" type="Label" parent="CanvasLayer/Paused/VBoxContainer" unique_id=476858551]
+layout_mode = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_klq6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="CanvasLayer/Paused/VBoxContainer" unique_id=1565652751]
+layout_mode = 2
+text = "Escape to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WallStart" type="Marker3D" parent="." unique_id=1007907417]
+
+[node name="WallEnd" type="Marker3D" parent="." unique_id=362132922]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

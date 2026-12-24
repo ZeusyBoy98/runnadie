@@ -4,7 +4,16 @@ extends Area3D
 @onready var wallStart = $"../WallStart"
 @onready var wallEnd = $"../WallEnd"
 
+@export var width: float = 12.0
+@export var height: float = 8.0
+
 func _ready() -> void:
+	var box = $MeshInstance3D.mesh.duplicate() as BoxMesh
+	box.size = Vector3(width, height, box.size.z)
+	$MeshInstance3D.mesh = box
+	var collider = $CollisionShape3D.shape.duplicate() as BoxShape3D
+	collider.size = Vector3(width, height, box.size.z)
+	$CollisionShape3D.shape = collider
 	global_position = wallStart.global_position
 
 func _physics_process(_delta: float) -> void:

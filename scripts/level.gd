@@ -7,6 +7,8 @@ extends Node3D
 @onready var time = $CanvasLayer/Time
 @onready var player = $Player
 
+@export var platform: PackedScene
+
 @export var curve: Curve
 
 func _ready() -> void:
@@ -24,6 +26,8 @@ func _ready() -> void:
 			stateText.add_theme_color_override("font_color", Color.GREEN)
 			stateText.text = "You win\nTime: %.2f" % player.elapsed
 			state.show()
+			if Input.is_action_pressed("ui_accept"):
+				Global.next()
 	)
 	
 	for i in [3, 2, 1]:
@@ -38,3 +42,4 @@ func _process(_delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	player.fail()
+	
