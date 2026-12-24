@@ -25,15 +25,6 @@ font_size = 32
 font_size = 128
 font_color = Color(1, 0, 0, 1)
 
-[sub_resource type="GDScript" id="GDScript_klq6b"]
-script/source = "extends Panel
-
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed(\"restart\"):
-		get_tree().paused = false
-		get_tree().reload_current_scene()
-"
-
 [sub_resource type="LabelSettings" id="LabelSettings_xghl8"]
 font_size = 64
 font_color = Color(1, 0, 0, 1)
@@ -41,11 +32,11 @@ font_color = Color(1, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_xh4br"]
 font_size = 32
 
-[sub_resource type="LabelSettings" id="LabelSettings_klq6b"]
-font_size = 64
-
 [sub_resource type="LabelSettings" id="LabelSettings_3y1h7"]
 font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_klq6b"]
+font_size = 64
 
 [node name="level" type="Node3D" unique_id=1388690165]
 script = ExtResource("1_j1rqv")
@@ -107,7 +98,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_klq6b")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Died" unique_id=328802352]
 layout_mode = 1
@@ -130,13 +120,17 @@ layout_mode = 2
 label_settings = SubResource("LabelSettings_xh4br")
 horizontal_alignment = 1
 
-[node name="Instructions" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=1555964106]
+[node name="Instructions" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=777656377]
 layout_mode = 2
-text = "Press \"R\" to restart"
+text = "R to restart
+N to play a random level
+M to go to menu"
+label_settings = SubResource("LabelSettings_3y1h7")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Paused" type="Panel" parent="CanvasLayer" unique_id=1450310378]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -163,6 +157,7 @@ vertical_alignment = 1
 layout_mode = 2
 text = "Escape to continue
 R to restart
+N to play a random level
 M to go to menu"
 label_settings = SubResource("LabelSettings_3y1h7")
 horizontal_alignment = 1

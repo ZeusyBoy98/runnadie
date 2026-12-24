@@ -34,7 +34,7 @@ var elapsed = 0.0
 var nextMilestone = 0
 
 func _ready() -> void:
-	rng.seed = Global.levelSeed
+	rng.seed = hash(Global.levelSeed)
 	build()
 	
 	player.failed.connect(
@@ -54,6 +54,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if started:
 		elapsed += delta
+		var low = INF
+		for p in currentPlatforms:
+			if abs(p.global_position.z - p.global_position.z) < 30:
+				low = min(low, p.global_position.y)
+		if player.global_position.y < low - 5:
+			player.fail()
+			return
 		checkBests()
 	time.text = "%.2f" % elapsed
 	
@@ -148,7 +155,7 @@ func showSplit(distance: float, best: float):
 		colour = Color.GREEN if difference < 0 else Color.RED
 	
 	split.text = display
-	split.add_theme_color_override("font_color", colour)
+	split.modulate = colour
 	split.show()
 	await get_tree().create_timer(2).timeout
 	split.hide()

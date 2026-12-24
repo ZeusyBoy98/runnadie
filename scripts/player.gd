@@ -25,6 +25,7 @@ var boost = 0.0
 var cooldown = false
 var sprinting = false
 var frozen = true
+var jumping = false
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -55,6 +56,7 @@ func _physics_process(delta: float) -> void:
 			coyote = 0.0
 		
 		if Input.is_action_just_pressed("jump"):
+			jumping = true
 			buffer = 0.2
 		elif buffer > 0.0:
 			buffer -= delta
@@ -66,8 +68,9 @@ func _physics_process(delta: float) -> void:
 			boost = 0.0
 		
 		if Input.is_action_just_released("jump"):
-			if velocity.y > 0:
+			if jumping and velocity.y > 0:
 				velocity.y *= 0.5
+			jumping = false
 		
 		if Input.is_action_just_pressed("slam") and not is_on_floor() and not cooldown:
 			velocity.y = -slamVelocity
@@ -86,8 +89,6 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, decelleration * delta)
 			velocity.z = move_toward(velocity.z, 0.0, decelleration * delta)
 		
-		if global_position.y < -4:
-			fail()
 		
 		move_and_slide()
 		
