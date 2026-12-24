@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="8" y="8" width="240" height="240" fill="#666666" stroke="#ffffff" stroke-width="16" stroke-miterlimit="10"/>
+    <line x1="128" y1="128" x2="128" y2="0" fill="none" stroke="#ffffff" stroke-width="8" stroke-miterlimit="10"/>
+    <line x1="128" y1="128" x2="128" y2="256" fill="none" stroke="#ffffff" stroke-width="8" stroke-miterlimit="10"/>
+    <line x1="128" y1="128" x2="0" y2="128" fill="none" stroke="#ffffff" stroke-width="8" stroke-miterlimit="10"/>
+    <line x1="128" y1="128" x2="256" y2="128" fill="none" stroke="#ffffff" stroke-width="8" stroke-miterlimit="10"/>
+  </g>
+</svg>

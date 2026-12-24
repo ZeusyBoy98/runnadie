@@ -2,10 +2,17 @@
 
 [ext_resource type="Script" uid="uid://d1q6qh6keym24" path="res://scripts/jumper.gd" id="1_qi757"]
 [ext_resource type="Texture2D" uid="uid://d37lc21j4mhi3" path="res://assets/texture_08.png" id="1_tdonl"]
+[ext_resource type="Texture2D" uid="uid://jryvannynif2" path="res://assets/platform.svg" id="3_1spwc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qi757"]
 albedo_color = Color(0.9028552, 0.90285546, 7.70092e-07, 1)
 albedo_texture = ExtResource("1_tdonl")
+emission_enabled = true
+emission = Color(0.7971852, 0.6841834, 0, 1)
+emission_energy_multiplier = 2.0
+emission_operator = 1
+emission_texture = ExtResource("3_1spwc")
+uv1_scale = Vector3(3, 2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_20ojx"]
 material = SubResource("StandardMaterial3D_qi757")
