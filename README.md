@@ -12,7 +12,7 @@ Shift - Sprint
 Q - Smash
 
 ## How to play
-Go to the website [here](https://wet-cement-studios.itch.io/runnadie) and press "Run game". Then press play.
+Go to the website [here](https://wet-cement-studios.itch.io/runnadie) and press "Run game". Then press daily or random depending on what you want to do.
 
 ## Screenshots
 ![game](assets/game.png)

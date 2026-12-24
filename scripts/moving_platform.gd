@@ -6,6 +6,8 @@ extends AnimatableBody3D
 var start: Vector3
 
 func _ready() -> void:
+	if offset == Vector3.ZERO:
+		return
 	start = global_position
 	var duration = offset.length() / speed
 	
