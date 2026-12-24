@@ -2,7 +2,7 @@ extends Panel
 
 @onready var input = $MarginContainer/VBoxContainer/Input
 @onready var past = $Past
-@onready var seeds = $Past/MarginContainer/ScrollContainer/Seeds
+@onready var seeds = $Past/MarginContainer/ScrollContainer/VBoxContainer/Seeds
 
 var oldText = ""
 var editing = false
@@ -12,6 +12,7 @@ func _ready() -> void:
 	for saved in Global.saved():
 		var button = Button.new()
 		button.text = Global.name(saved) + "\n" + Global.displayBests(saved)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(Global.play.bind(saved))
 		seeds.add_child(button)
 
@@ -48,3 +49,19 @@ func _on_input_text_submitted(text: String) -> void:
 		Global.play(int(text))
 	else:
 		input.release_focus()
+
+func _on_past_back_pressed() -> void:
+	past.visible = not past.visible
+
+func _on_daily_pressed() -> void:
+	Global.play(Global.daily())
+
+func _on_random_pressed() -> void:
+	Global.play(Global.random())
+
+func _on_input_pressed() -> void:
+	if input.text != "":
+		Global.play(int(input.text))
+
+func _on_past_pressed() -> void:
+	past.visible = not past.visible

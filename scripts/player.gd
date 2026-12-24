@@ -6,6 +6,12 @@ signal failed()
 @onready var camera = $Head/Camera3D
 @onready var speedLines = $"../CanvasLayer/SpeedLines"
 
+@onready var jumpSound = $JumpSound
+@onready var landSound = $LandSound
+@onready var smashSound = $SmashSound
+@onready var jumperSound = $JumperSound
+@onready var stepSound = $StepSound
+
 @export var material: ShaderMaterial
 @export var speed = 5
 @export var decelleration = 30
@@ -52,6 +58,11 @@ func _physics_process(delta: float) -> void:
 				boost -= delta
 		else:
 			if cooldown:
+				smashSound.play()
+			elif coyote > 0.1:
+				landSound.play()
+			
+			if cooldown:
 				boost = 0.2
 				cooldown = false
 			elif boost > 0.0:
@@ -67,6 +78,8 @@ func _physics_process(delta: float) -> void:
 		if buffer > 0.0 and coyote < 0.1:
 			jumping = true
 			velocity.y = jumpVelocity * (1.5 if boost > 0.0 else 1.0)
+			jumpSound.pitch_scale = 1.3 if boost > 0.0 else randf_range(0.95, 1.05)
+			jumperSound.play()
 			buffer = 0.0
 			coyote = 0.1
 			boost = 0.0
@@ -103,6 +116,14 @@ func _physics_process(delta: float) -> void:
 		
 		var horizontal = Vector2(velocity.x, velocity.z).length()
 		var ratio = clampf(horizontal / 10, 0.0, 1.0)
+		
+		if is_on_floor() and horizontal > 1.0:
+			stepSound.pitch_scale = lerpf(0.6, 1.2, ratio)
+			if not stepSound.playing:
+				stepSound.play()
+		else:
+			stepSound.stop()
+		
 		var targetFov = lerpf(80, 90, ratio)
 		camera.fov = lerpf(camera.fov, targetFov, 1.0 - exp(-10 * delta))
 

@@ -9,11 +9,8 @@ noise = SubResource("FastNoiseLite_xh4br")
 
 [resource]
 shader = ExtResource("1_ce033")
-shader_parameter/center = Vector2(0.5, 0.5)
 shader_parameter/noise = SubResource("NoiseTexture2D_u1554")
-shader_parameter/sample_radius = 0.5
 shader_parameter/line_color = Color(1, 1, 1, 1)
-shader_parameter/center_radius = 0.5
-shader_parameter/hole_smoothness = 0.4
 shader_parameter/hole_radius = 0.34
-shader_parameter/transparency = 1.0
+shader_parameter/hole_smoothness = 0.4
+shader_parameter/intensity = 0.0

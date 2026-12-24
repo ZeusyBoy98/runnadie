@@ -7,7 +7,23 @@ var milestones = [50, 100, 250, 500, 1000]
 var levelSeed = 1
 var config = ConfigFile.new()
 
+var click = AudioStreamPlayer.new()
+
+func _enter_tree() -> void:
+	get_tree().node_added.connect(
+		func(node: Node):
+			if node is BaseButton:
+				node.pressed.connect(
+					func():
+						click.pitch_scale = randf_range(0.9, 1.1)
+						click.play()
+				)
+	)
+
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	click.stream = preload("res://assets/sfx/click.ogg")
+	add_child(click)
 	config.load(save)
 
 func getBest(distance: int, chosen: int = levelSeed) -> float:

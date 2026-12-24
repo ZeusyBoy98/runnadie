@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://ddf7trf4pntk2"]
 
 [ext_resource type="Script" uid="uid://kckv8cuiqn6l" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="AudioStream" uid="uid://cnhlrfoh4kgvo" path="res://assets/sfx/jump.wav" id="2_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://rmeihchrlr6v" path="res://assets/sfx/land.ogg" id="3_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://cylidu2e7vna" path="res://assets/sfx/smash.ogg" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://jwe7q71hrbfh" path="res://assets/sfx/jumper.wav" id="5_smehm"]
+[ext_resource type="AudioStream" uid="uid://d21xj314kb7vv" path="res://assets/sfx/footstep.ogg" id="6_tuyoq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5xgho"]
 
@@ -19,3 +24,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5039703, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=521693127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046646595, 0)
 fov = 80.0
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=150155678]
+stream = ExtResource("2_qlg0r")
+
+[node name="LandSound" type="AudioStreamPlayer" parent="." unique_id=12526225]
+stream = ExtResource("3_tuyoq")
+
+[node name="SmashSound" type="AudioStreamPlayer" parent="." unique_id=2059766655]
+stream = ExtResource("4_fjrip")
+
+[node name="JumperSound" type="AudioStreamPlayer" parent="." unique_id=575968587]
+stream = ExtResource("5_smehm")
+
+[node name="StepSound" type="AudioStreamPlayer" parent="." unique_id=998046144]
+stream = ExtResource("6_tuyoq")
+volume_db = -6.0

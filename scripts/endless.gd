@@ -1,11 +1,14 @@
 extends Node3D
 
 @onready var died = $CanvasLayer/Died
-@onready var bests = $CanvasLayer/Died/VBoxContainer/Bests
+@onready var bests = $CanvasLayer/Died/MarginContainer/VBoxContainer/Bests
 @onready var countdown = $CanvasLayer/Countdown
 @onready var time = $CanvasLayer/VBoxContainer/Time
 @onready var split = $CanvasLayer/VBoxContainer/Split
 @onready var player = $Player
+
+@onready var splitSound = $CanvasLayer/SplitSound
+@onready var deathSound = $CanvasLayer/DeathSound
 
 @export var platform: PackedScene
 @export var movingPlatform: PackedScene
@@ -43,6 +46,9 @@ func _ready() -> void:
 		func():
 			get_tree().paused = true
 			bests.text = Global.displayBests()
+			deathSound.play()
+			$CanvasLayer/Died/MarginContainer/VBoxContainer/Title.text = "%d m" % player.global_position.z
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			died.show()
 	)
 	
@@ -166,6 +172,8 @@ func showSplit(distance: float, best: float):
 	
 	split.text = display
 	split.modulate = colour
+	splitSound.pitch_scale = 1.3 if elapsed < best else 0.8
+	splitSound.play()
 	split.show()
 	await get_tree().create_timer(2).timeout
 	split.hide()
@@ -176,3 +184,14 @@ func checkBests():
 		var distance = Global.milestones[nextMilestone]
 		showSplit(distance, Global.saveTime(distance, elapsed))
 		nextMilestone += 1
+
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _on_random_pressed() -> void:
+	Global.play(Global.random())
+
+func _on_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")

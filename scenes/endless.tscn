@@ -7,15 +7,17 @@
 [ext_resource type="PackedScene" uid="uid://bglm0n33bwoin" path="res://scenes/jumper.tscn" id="4_u1554"]
 [ext_resource type="Script" uid="uid://uvbj60243obx" path="res://scripts/paused.gd" id="4_xh4br"]
 [ext_resource type="Material" uid="uid://dshhkt3ossvdj" path="res://shaders/speed.tres" id="7_xh4br"]
+[ext_resource type="AudioStream" uid="uid://dw58ods8vyguc" path="res://assets/sfx/split.ogg" id="8_3y1h7"]
+[ext_resource type="AudioStream" uid="uid://bctaxx3f6o7s7" path="res://assets/sfx/death.ogg" id="9_cmdno"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w8frs"]
 
-[sub_resource type="Sky" id="Sky_w7c3h"]
+[sub_resource type="Sky" id="Sky_xh4br"]
 sky_material = SubResource("ProceduralSkyMaterial_w8frs")
 
 [sub_resource type="Environment" id="Environment_5xgho"]
 background_mode = 2
-sky = SubResource("Sky_w7c3h")
+sky = SubResource("Sky_xh4br")
 ambient_light_source = 3
 ambient_light_color = Color(0.7070484, 0.9627908, 0.9999998, 1)
 glow_enabled = true
@@ -39,8 +41,26 @@ font_color = Color(1, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_xh4br"]
 font_size = 32
 
-[sub_resource type="LabelSettings" id="LabelSettings_3y1h7"]
-font_size = 32
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u1554"]
+bg_color = Color(0.2627451, 0.38039216, 1, 0.6156863)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3y1h7"]
+bg_color = Color(0.098165624, 1.8963516e-05, 0.664144, 0.6156863)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cmdno"]
+bg_color = Color(0.17041615, 0.04449095, 0.9999884, 0.6156863)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="LabelSettings" id="LabelSettings_klq6b"]
 font_size = 64
@@ -107,15 +127,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Died" unique_id=328802352]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Died" unique_id=1990347771]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
 
-[node name="Title" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=1636107789]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Died/MarginContainer" unique_id=328802352]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Title" type="Label" parent="CanvasLayer/Died/MarginContainer/VBoxContainer" unique_id=1636107789]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "You died"
@@ -123,19 +149,37 @@ label_settings = SubResource("LabelSettings_xghl8")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Bests" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=1198705426]
+[node name="Bests" type="Label" parent="CanvasLayer/Died/MarginContainer/VBoxContainer" unique_id=1198705426]
 layout_mode = 2
 label_settings = SubResource("LabelSettings_xh4br")
 horizontal_alignment = 1
 
-[node name="Instructions" type="Label" parent="CanvasLayer/Died/VBoxContainer" unique_id=777656377]
+[node name="Restart" type="Button" parent="CanvasLayer/Died/MarginContainer/VBoxContainer" unique_id=1273882260]
 layout_mode = 2
-text = "R to restart
-N to play a random level
-M to go to menu"
-label_settings = SubResource("LabelSettings_3y1h7")
-horizontal_alignment = 1
-vertical_alignment = 1
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1554")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y1h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmdno")
+text = "[R] Restart"
+
+[node name="Random" type="Button" parent="CanvasLayer/Died/MarginContainer/VBoxContainer" unique_id=186082609]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1554")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y1h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmdno")
+text = "[N] Random"
+
+[node name="Menu" type="Button" parent="CanvasLayer/Died/MarginContainer/VBoxContainer" unique_id=1688337025]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1554")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y1h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmdno")
+text = "[M] Menu"
 
 [node name="Paused" type="Panel" parent="CanvasLayer" unique_id=1450310378]
 visible = false
@@ -146,30 +190,62 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_xh4br")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Paused" unique_id=403012919]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Paused" unique_id=1138443582]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
 
-[node name="State" type="Label" parent="CanvasLayer/Paused/VBoxContainer" unique_id=476858551]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Paused/MarginContainer" unique_id=403012919]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="State" type="Label" parent="CanvasLayer/Paused/MarginContainer/VBoxContainer" unique_id=476858551]
 layout_mode = 2
 text = "Paused"
 label_settings = SubResource("LabelSettings_klq6b")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Instructions" type="Label" parent="CanvasLayer/Paused/VBoxContainer" unique_id=1565652751]
+[node name="Continue" type="Button" parent="CanvasLayer/Paused/MarginContainer/VBoxContainer" unique_id=82017504]
 layout_mode = 2
-text = "Escape to continue
-R to restart
-N to play a random level
-M to go to menu"
-label_settings = SubResource("LabelSettings_3y1h7")
-horizontal_alignment = 1
-vertical_alignment = 1
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1554")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y1h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmdno")
+text = "[esc] Continue"
+
+[node name="Restart" type="Button" parent="CanvasLayer/Paused/MarginContainer/VBoxContainer" unique_id=621397592]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1554")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y1h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmdno")
+text = "[R] Restart"
+
+[node name="Random" type="Button" parent="CanvasLayer/Paused/MarginContainer/VBoxContainer" unique_id=125517927]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1554")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y1h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmdno")
+text = "[N] Restart"
+
+[node name="Menu" type="Button" parent="CanvasLayer/Paused/MarginContainer/VBoxContainer" unique_id=650131831]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1554")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y1h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmdno")
+text = "[M] Menu"
 
 [node name="SpeedLines" type="ColorRect" parent="CanvasLayer" unique_id=617312919]
 material = ExtResource("7_xh4br")
@@ -179,3 +255,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="SplitSound" type="AudioStreamPlayer" parent="CanvasLayer" unique_id=1448992457]
+stream = ExtResource("8_3y1h7")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="CanvasLayer" unique_id=1111561220]
+stream = ExtResource("9_cmdno")
+
+[connection signal="pressed" from="CanvasLayer/Died/MarginContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/Died/MarginContainer/VBoxContainer/Random" to="." method="_on_random_pressed"]
+[connection signal="pressed" from="CanvasLayer/Died/MarginContainer/VBoxContainer/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="CanvasLayer/Paused/MarginContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="CanvasLayer/Paused/MarginContainer/VBoxContainer/Continue" to="CanvasLayer/Paused" method="_on_continue_pressed"]
+[connection signal="pressed" from="CanvasLayer/Paused/MarginContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/Paused/MarginContainer/VBoxContainer/Random" to="." method="_on_random_pressed"]
+[connection signal="pressed" from="CanvasLayer/Paused/MarginContainer/VBoxContainer/Menu" to="." method="_on_menu_pressed"]
