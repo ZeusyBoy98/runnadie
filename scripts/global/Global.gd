@@ -22,6 +22,13 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	var music = AudioStreamPlayer.new()
+	music.stream = preload("res://assets/music/runnadie.wav")
+	music.volume_db = -15
+	add_child(music)
+	music.play()
+	
 	click.stream = preload("res://assets/sfx/click.ogg")
 	add_child(click)
 	config.load(save)

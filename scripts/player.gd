@@ -58,8 +58,10 @@ func _physics_process(delta: float) -> void:
 				boost -= delta
 		else:
 			if cooldown:
+				smashSound.volume_db = -8
 				smashSound.play()
 			elif coyote > 0.1:
+				landSound.volume_db = -12
 				landSound.play()
 			
 			if cooldown:
@@ -79,7 +81,8 @@ func _physics_process(delta: float) -> void:
 			jumping = true
 			velocity.y = jumpVelocity * (1.5 if boost > 0.0 else 1.0)
 			jumpSound.pitch_scale = 1.3 if boost > 0.0 else randf_range(0.95, 1.05)
-			jumperSound.play()
+			jumpSound.volume_db = -12
+			jumpSound.play()
 			buffer = 0.0
 			coyote = 0.1
 			boost = 0.0
@@ -119,6 +122,7 @@ func _physics_process(delta: float) -> void:
 		
 		if is_on_floor() and horizontal > 1.0:
 			stepSound.pitch_scale = lerpf(0.6, 1.2, ratio)
+			stepSound.volume_db = -12
 			if not stepSound.playing:
 				stepSound.play()
 		else:
